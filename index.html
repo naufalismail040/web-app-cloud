@@ -1,157 +1,183 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudScape 이벤트 관리 시스템</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f2f5;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        header {
-            background-color: #3b5998;
-            color: #ffffff;
-            padding: 20px;
-            text-align: center;
-            border-radius: 8px 8px 0 0;
-            margin-bottom: 20px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2em;
-        }
-        header p {
-            margin: 5px 0 0;
-        }
-        .event-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .event-card {
-            background-color: #ffffff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s;
-        }
-        .event-card:hover {
-            transform: translateY(-5px);
-        }
-        .card-header {
-            padding: 15px;
-            background-color: #f7f7f7;
-            border-bottom: 1px solid #ddd;
-        }
-        .card-header h3 {
-            margin: 0;
-            font-size: 1.2em;
-        }
-        .card-header p {
-            margin: 5px 0 0;
-            font-size: 0.9em;
-            color: #666;
-        }
-        .card-body {
-            padding: 15px;
-            line-height: 1.6;
-            color: #333;
-        }
-        .status-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            font-size: 0.8em;
-            border-radius: 4px;
-            color: #ffffff;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-        .status-badge.yellow { background-color: #ffc107; color: #333; }
-        .status-badge.green { background-color: #28a745; }
-        .footer {
-            text-align: center;
-            padding: 20px;
-            margin-top: 20px;
-            font-size: 0.9em;
-            color: #666;
-            border-top: 1px solid #eee;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자기소개 웹앱</title>
+<style>
+  :root { --bg:#0f1117; --card:#181b24; --line:#2a2f3c; --text:#eceef4; --muted:#9aa1b3; --accent:#7c8cff; --accent2:#ff8fb1; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Noto Sans KR",Arial,sans-serif; line-height:1.6; }
+  nav { position:sticky; top:0; z-index:5; display:flex; gap:20px; justify-content:center; padding:14px; background:rgba(15,17,23,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav a { color:var(--muted); text-decoration:none; font-size:.95rem; }
+  nav a:hover { color:var(--text); }
+  section { max-width:860px; margin:0 auto; padding:64px 20px; }
+  h2 { margin:0 0 20px; font-size:1.6rem; }
+  .hero { text-align:center; padding-top:96px; }
+  .hero h1 { font-size:clamp(2rem,6vw,3.2rem); margin:0 0 12px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:var(--muted); margin:6px 0; }
+  .btn { display:inline-block; margin-top:20px; padding:10px 22px; border-radius:999px; border:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0f1117; font-weight:700; cursor:pointer; text-decoration:none; font-size:1rem; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); font-weight:500; padding:6px 14px; font-size:.9rem; margin-top:12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { padding:4px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.9rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; transition:transform .2s, border-color .2s; }
+  .card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .tag { display:inline-block; font-size:.75rem; padding:2px 10px; border-radius:999px; background:#262b3a; color:var(--accent); margin-bottom:8px; }
+  .card h3 { margin:4px 0; }
+  .card p { color:var(--muted); margin:6px 0; font-size:.95rem; }
+  dialog { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:14px; max-width:440px; width:90%; padding:24px; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  form { display:grid; gap:10px; margin-bottom:24px; }
+  input, textarea { width:100%; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:10px; color:var(--text); font:inherit; }
+  input:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
+  .msg b { color:var(--accent2); }
+  .msg small { color:var(--muted); margin-left:8px; }
+  .msg p { margin:6px 0 0; white-space:pre-wrap; word-break:break-word; }
+  #status { min-height:1.4em; font-size:.9rem; color:var(--muted); }
+  #status.error { color:#ff7b7b; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:32px 0 48px; border-top:1px solid var(--line); }
+</style>
 </head>
 <body>
+<nav>
+  <a href="#home">Home</a><a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a><a href="#guestbook">방명록</a>
+</nav>
 
-<div class="container">
-    <header>
-        <h1>🌟 CloudScape 이벤트 관리 시스템</h1>
-        <p>AWS CloudArchitect 과정 - Lab05 실습 프로젝트 v1.0</p>
-        <p>Amazon EC2 + Apache 웹서버로 구축된 정적 웹사이트</p>
-    </header>
+<section id="home" class="hero">
+  <h1>나우팔 이스마일</h1>
+  <p>한양대학교 ERICA 컴퓨터공학과 3학년 · 말레이시아 출신</p>
+  <p>창의적인 화면과 쓸모 있는 앱을 만드는 학생 개발자</p>
+  <a class="btn" href="#projects">프로젝트 보기</a>
+</section>
 
-    <div class="event-grid">
-        <div class="event-card">
-            <div class="card-header">
-                <h3>AWS re:Invent 2024</h3>
-                <p>2024년 12월 2~6일</p>
-            </div>
-            <div class="card-body">
-                <p>세계 최대 규모의 클라우드 컴퓨팅 컨퍼런스입니다. 최신 AWS 서비스와 혁신적인 기술을 만나보세요.</p>
-                <span class="status-badge yellow">예정</span>
-            </div>
-        </div>
+<section id="about">
+  <h2>소개</h2>
+  <p>한양대학교 ERICA에서 컴퓨터공학을 공부하고 있습니다. 말레이시아에서 왔고, 영어와 말레이어는 유창하게, 한국어는 기초 수준으로 말합니다.</p>
+  <div class="chips">
+    <!-- 본인이 쓴 기술로 고쳐 주세요 -->
+    <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">HTML / CSS / JavaScript</span>
+    <span class="chip">AWS (S3 · CloudFront · AppSync · DynamoDB)</span><span class="chip">Git / GitHub</span>
+  </div>
+</section>
 
-        <div class="event-card">
-            <div class="card-header">
-                <h3>CloudArchitect 워크숍</h3>
-                <p>2024년 11월 15일</p>
-            </div>
-            <div class="card-body">
-                <p>실무 중심의 AWS 아키텍처 설계 워크숍입니다. VPC, EC2, RDS를 활용한 3-tier 아키텍처를 구축해보세요.</p>
-                <span class="status-badge green">진행중</span>
-            </div>
-        </div>
+<section id="projects">
+  <h2>프로젝트</h2>
+  <div class="grid" id="projectGrid"></div>
+</section>
 
-        <div class="event-card">
-            <div class="card-header">
-                <h3>보안 베스트 프랙티스 세미나</h3>
-                <p>2024년 11월 20일</p>
-            </div>
-            <div class="card-body">
-                <p>AWS 보안 서비스를 활용한 클라우드 보안 전략을 학습합니다. IAM, VPC, CloudTrail 등 핵심 보안 서비스를 다룹니다.</p>
-                <span class="status-badge yellow">예정</span>
-            </div>
-        </div>
+<dialog id="projectDialog">
+  <h3 id="dlgTitle"></h3>
+  <p id="dlgStatus" class="tag"></p>
+  <p id="dlgBg"></p>
+  <p id="dlgGoal"></p>
+  <button class="btn ghost" id="dlgClose" type="button">닫기</button>
+</dialog>
 
-        <div class="event-card">
-            <div class="card-header">
-                <h3>데이터 분석 마스터클래스</h3>
-                <p>2024년 12월 1일</p>
-            </div>
-            <div class="card-body">
-                <p>Amazon S3, Athena, QuickSight를 활용한 서버리스 데이터 분석 파이프라인 구축 실습입니다.</p>
-                <span class="status-badge yellow">예정</span>
-            </div>
-        </div>
-    </div>
+<section id="contact">
+  <h2>연락처</h2>
+  <p>이메일: <a style="color:var(--accent)" href="mailto:your@email.com"><div naufal.mail04@gmail.com=""></div></a></p>
+</section>
 
-    <div class="footer">
-        <p>AWS</p>
-        <p>CloudArchitect 과정 Lab05 실습</p>
-        <p>Amazon EC2 인스턴스에서 실행 중 | Apache 웹서버 | 서울 리전 (ap-northeast-2)</p>
-        <p><span>*</span> 다음 단계: Lab06에서 Auto Scaling으로 확장성 구현 예정</p>
-    </div>
-</div>
+<section id="guestbook">
+  <h2>방명록</h2>
+  <form id="gbForm">
+    <input id="gbName" maxlength="20" placeholder="닉네임 (1~20자)" required>
+    <textarea id="gbMessage" maxlength="200" rows="3" placeholder="메시지 (1~200자)" required></textarea>
+    <button class="btn" type="submit">남기기</button>
+    <div id="status"></div>
+  </form>
+  <div id="gbList"></div>
+</section>
 
+<footer>자기소개 웹앱 · AWS S3 · CloudFront · AppSync · DynamoDB</footer>
+
+<script src="config.js"></script>
+<script>
+// ---------- 프로젝트 목록 (정적 데이터) ----------
+const PROJECTS = [
+  { title:"니치 패션 중고 거래 앱", status:"진행 중 (계획 단계)",
+    summary:"니치 패션 커뮤니티를 위한 중고 거래 앱입니다.",
+    background:"니치 패션을 좋아하는 사람들이 중고 옷을 편하게 사고팔 수 있는 앱을 준비하고 있습니다.",
+    goal:"커뮤니티 사용자가 쉽게 거래할 수 있는 앱을 만드는 것이 목표입니다." },
+  { title:"[지난 프로젝트 이름]", status:"완료",
+    summary:"[한 줄 설명]", background:"[프로젝트 배경]", goal:"[프로젝트 결과]" }
+];
+const grid = document.getElementById('projectGrid');
+const dlg = document.getElementById('projectDialog');
+PROJECTS.forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = p.status;
+  const h = document.createElement('h3'); h.textContent = p.title;
+  const s = document.createElement('p'); s.textContent = p.summary;
+  const b = document.createElement('button'); b.className = 'btn ghost'; b.type = 'button'; b.textContent = '자세히 보기';
+  b.onclick = () => {
+    document.getElementById('dlgTitle').textContent = p.title;
+    document.getElementById('dlgStatus').textContent = p.status;
+    document.getElementById('dlgBg').textContent = '배경: ' + p.background;
+    document.getElementById('dlgGoal').textContent = '목표: ' + p.goal;
+    dlg.showModal();
+  };
+  card.append(tag, h, s, b); grid.appendChild(card);
+});
+document.getElementById('dlgClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// ---------- 방명록 (AppSync GraphQL) ----------
+const statusEl = document.getElementById('status');
+function setStatus(text, isError) { statusEl.textContent = text; statusEl.className = isError ? 'error' : ''; }
+
+async function gql(query, variables) {
+  const cfg = window.APP_CONFIG || {};
+  const res = await fetch(cfg.APPSYNC_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': cfg.API_KEY },
+    body: JSON.stringify({ query, variables })
+  });
+  const json = await res.json();
+  if (json.errors) throw new Error(json.errors[0].message);
+  return json.data;
+}
+
+async function loadMessages() {
+  const list = document.getElementById('gbList');
+  try {
+    const data = await gql(`query { listGuestbook(limit: 10) { items { name message createdAt } } }`);
+    list.replaceChildren();
+    const items = data.listGuestbook.items || [];
+    if (!items.length) { list.textContent = '첫 번째 방명록을 남겨 주세요.'; return; }
+    items.forEach(m => {
+      const box = document.createElement('div'); box.className = 'msg';
+      const who = document.createElement('b'); who.textContent = m.name;
+      const when = document.createElement('small'); when.textContent = new Date(m.createdAt).toLocaleString('ko-KR');
+      const text = document.createElement('p'); text.textContent = m.message;   // textContent: HTML 태그가 실행되지 않음
+      box.append(who, when, text); list.appendChild(box);
+    });
+  } catch (err) {
+    list.textContent = '방명록을 불러오지 못했습니다. (' + err.message + ')';
+    console.error(err);
+  }
+}
+
+document.getElementById('gbForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('gbName').value.trim();
+  const message = document.getElementById('gbMessage').value.trim();
+  if (!name || !message) { setStatus('닉네임과 메시지를 입력해 주세요.', true); return; }
+  setStatus('저장 중...');
+  try {
+    await gql(`mutation($input: CreateGuestbookInput!) { createGuestbook(input: $input) { name } }`, { input: { name, message } });
+    setStatus('등록되었습니다.');
+    e.target.reset();
+    loadMessages();
+  } catch (err) {
+    setStatus('저장하지 못했습니다. (' + err.message + ')', true);
+    console.error(err);
+  }
+});
+loadMessages();
+</script>
 </body>
 </html>
